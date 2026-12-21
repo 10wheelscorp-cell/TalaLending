@@ -23,7 +23,7 @@ Demo transactions live in your browser's local storage. Keep real borrower infor
 Use a new Supabase project dedicated to TALA. The initial migration creates the complete schema and is intended to run once on an empty project.
 
 1. Sign in at [Supabase](https://supabase.com/dashboard). Create a project and choose a region near the Philippines. Retain the database password securely.
-2. Open SQL Editor in the new project. Create a new query and copy the entire contents of `supabase/migrations/202612210001_initial.sql` into it. Click Run. Confirm the query succeeds.
+2. Open SQL Editor in the new project. Run each SQL file in `supabase/migrations` in filename order, starting with `202612210001_initial.sql`. Confirm each query succeeds.
 3. Open Authentication and the user management page. Add your own email address and strong password. Copy your new user's UUID, and run this query in SQL Editor after replacing the example UUID with yours:
 
    ```sql

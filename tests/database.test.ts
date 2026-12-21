@@ -13,10 +13,20 @@ test("PostgreSQL migration, administrator authorization, atomic financial RPC, i
     await db.exec(
       `create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; grant usage on schema auth to authenticated,anon; grant execute on function auth.uid() to authenticated,anon;`,
     );
+    await db.exec("alter default privileges in schema public grant execute on functions to anon;");
     await db.exec(
       await readFile(
         new URL(
           "../supabase/migrations/202612210001_initial.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    await db.exec(
+      await readFile(
+        new URL(
+          "../supabase/migrations/20261221141447_restrict_anonymous_admin_check.sql",
           import.meta.url,
         ),
         "utf8",
@@ -30,6 +40,7 @@ test("PostgreSQL migration, administrator authorization, atomic financial RPC, i
     ]);
     await db.query("insert into public.profiles(id) values ($1)", [admin]);
     await db.exec("set role anon");
+    await assert.rejects(db.query("select public.is_admin()"));
     await assert.rejects(db.query("select * from public.borrowers"));
     await assert.rejects(db.query("select public.app_state()"));
     await db.exec("reset role; set role authenticated");
