@@ -67,6 +67,7 @@ The application checks the Supabase session on every data request. Database row-
 1. Sign in at [Vercel](https://vercel.com/new). Check the available plan's business-use terms and costs before accepting them.
 2. Click New Project, connect your GitHub account and import `tala-lending`. Choose the Next.js framework preset and project root. Keep the standard `npm run build` build command.
 3. Under Environment Variables, enter the two public Supabase configuration values from `.env.local`. Set Production. For previews, use a separate test database or leave configuration empty for the fictional demo.
+   For a personal, fictional test deployment, also set `NEXT_PUBLIC_TALA_TEST_MODE=true` and connect a dedicated test database.
 4. Deploy the project and wait for the build to succeed. Copy the deployment HTTPS URL into Supabase Authentication's Site URL and add `<your-url>/auth/callback` to allowed redirects.
 5. Visit your deployment, sign in with your administrator credentials, confirm your empty database, and verify a test payment and password reset in a separate test environment before using live records.
 

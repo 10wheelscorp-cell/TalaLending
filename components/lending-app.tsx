@@ -36,7 +36,7 @@ import {
 } from "@/lib/finance";
 import { addDays, dateLabel, manilaToday, rangeFor } from "@/lib/dates";
 import { demoState } from "@/lib/demo";
-import { browserClient, configured } from "@/lib/supabase";
+import { browserClient, configured, testMode } from "@/lib/supabase";
 import { Dashboard, DueTable } from "./dashboard";
 import {
   Borrowers,
@@ -127,7 +127,7 @@ function Auth({ onAuthenticated }: { onAuthenticated: () => void }) {
               ? "Reset your password"
               : "Set your new password"}
         </h1>
-        <p>Private lending management · Administrator access</p>
+        <p>{testMode ? "Personal test workspace · Fictional records only" : "Private lending management · Administrator access"}</p>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -931,7 +931,7 @@ export default function LendingApp() {
                 <span className="avatar">A</span>
                 <span className="account-label">
                   <strong>Administrator</strong>
-                  <small>{configured ? "Admin account" : "Local demo"}</small>
+                  <small>{testMode ? "Test account" : configured ? "Admin account" : "Local demo"}</small>
                 </span>
                 <ChevronDown size={15} />
               </button>
@@ -969,7 +969,7 @@ export default function LendingApp() {
             <div>
               <div className="eyebrow">
                 <span className="status-dot" />{" "}
-                {configured ? "LENDING WORKSPACE" : "FICTIONAL DEMO WORKSPACE"}
+                {testMode ? "PERSONAL TEST WORKSPACE · FICTIONAL RECORDS ONLY" : configured ? "LENDING WORKSPACE" : "FICTIONAL DEMO WORKSPACE"}
               </div>
               <h1>{page}</h1>
               <p>{labels[page]}</p>
